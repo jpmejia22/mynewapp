@@ -1,6 +1,7 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
+import { HttpClientModule } from '@angular/common/http';
+import { SeriesModule } from './series/series-module';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 
@@ -10,7 +11,7 @@ import { App } from './app';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule, SeriesModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
