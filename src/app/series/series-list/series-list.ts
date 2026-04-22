@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { SerieService } from '../serie.service';
 import { dataSeries } from '../dataSeries';
 import { Serie } from '../serie';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-series-list',
@@ -10,22 +11,28 @@ import { Serie } from '../serie';
   styleUrl: './series-list.css',
 })
 export class SeriesList implements OnInit{
-  constructor(private SerieService: SerieService) {}
+  constructor(private SerieService: SerieService, private cdr: ChangeDetectorRef) {
+
+  }
 
   series: Array<Serie> = [];
 
-  //constructor() {}
+  
 
   getSeriesList(): Array<Serie> {
     this.SerieService.getSeries().subscribe((data) => {
       this.series = data;
       this.calcularPromedio(this.series);
+      console.log(this.series);
+
+      this.cdr.detectChanges();
     });
     return this.series;
   }
 
   ngOnInit() {
     this.series = this.getSeriesList();
+    this.calcularPromedio(this.series);
   }
   calcularPromedio(series: Serie[]): number {
   let totalSeasons: number =0
